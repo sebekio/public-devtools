@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/sebekio/public-devtools/main/devContainer.schema.json",
+  "title": "Sebek Dev Container Schema",
+  "description": "Sebek wrapper schema for devcontainer.json files. Inherits upstream schema and adds curated feature-key suggestions.",
+  "allOf": [
+    {
+      "$ref": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "object",
+          "description": "Feature refs published in registry.sebek.io/infra/devtools",
+          "properties": {
+            "registry.sebek.io/infra/devtools/dcf-codex-cli:1.0.0": {
+              "type": "object",
+              "description": "OpenAI Codex CLI — Installs the OpenAI Codex CLI (@openai/codex) as a global npm package. Requires Node.js (dcf-nodejs-runtime). API key sourced from Vault at runtime: secret/devtools/users/<username>/openai_api_key.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-devcontainer-development:1.0.0": {
+              "type": "object",
+              "description": "Devcontainer Development Tools — Installs @devcontainers/cli and skopeo for building/testing devcontainer features, with skopeo pulled from internal mirror/deb.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-git-managed:1.0.0": {
+              "type": "object",
+              "description": "Git with Credential Manager and Config Profiles — Installs git, Git Credential Manager (GCM), and applies gitconfig profiles for different development contexts",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-gitlab-tools:1.0.0": {
+              "type": "object",
+              "description": "GitLab CLI Tools — GitLab CLI (glab) for interacting with GitLab API and CI/CD pipelines",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-kubernetes-tools:1.0.0": {
+              "type": "object",
+              "description": "Kubernetes Tools (kubectl 1.35.0, helm 4.1.1) — Kubernetes CLI tools: kubectl 1.35.0, helm 4.1.1, k9s (optional)",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-linux-utils:1.0.0": {
+              "type": "object",
+              "description": "Linux Utilities — Essential Linux utilities for command-line operations: curl, jq, iproute2, openssh-client, rsync, sed, tree, gh",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-nodejs-runtime:1.0.0": {
+              "type": "object",
+              "description": "Node.js Runtime with Yarn — Installs Node.js from internal mirror/deb artifacts and enables Corepack in offline-safe mode.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-postgresql-client:1.0.0": {
+              "type": "object",
+              "description": "PostgreSQL Client Tools with dbmate — Installs PostgreSQL client (psql), development libraries (pg_config), and dbmate migration tool. Optimized for database development workflow.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-python-project:1.0.0": {
+              "type": "object",
+              "description": "Python project (uv + venv) — Installs uv and wires up a per-project virtualenv for a pyproject.toml-based Python project. The venv is created and populated in postCreateCommand, keeping the image layer small.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-python-runtime:1.0.0": {
+              "type": "object",
+              "description": "Python Runtime — Installs mirrored Python runtime packages from internal mirror/deb. Includes pip and venv support.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-sebek-ca:1.0.0": {
+              "type": "object",
+              "description": "Sebek CA Certificate — Install Sebek internal CA certificate for HTTPS trust",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-tailscale-cli:1.0.0": {
+              "type": "object",
+              "description": "Tailscale CLI — Install the Tailscale CLI to observe and manage the host's Tailscale network. Requires --network=host on the container so the CLI can reach the host tailscaled socket at /var/run/tailscale/tailscaled.sock.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-terraform-cli:1.0.0": {
+              "type": "object",
+              "description": "Terraform CLI — Install a pinned Terraform CLI from internal mirror artifacts.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-ts-code-generators:1.0.0": {
+              "type": "object",
+              "description": "TypeScript Code Generators — Installs code generation tools: openapi-typescript (generates TS types from OpenAPI/YAML schemas), pg-to-ts (PostgreSQL to TS), and Redocly CLI (OpenAPI linting/bundling). Uses npx for CLI invocation.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-user-bashrc:1.0.0": {
+              "type": "object",
+              "description": "User Account with Bash Configuration — Creates a user account with company-specific bash aliases and prompts. Optionally adds sudo access.",
+              "additionalProperties": true
+            },
+            "registry.sebek.io/infra/devtools/dcf-vault-cli:1.0.0": {
+              "type": "object",
+              "description": "HashiCorp Vault CLI — Install HashiCorp Vault CLI for secrets management",
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}

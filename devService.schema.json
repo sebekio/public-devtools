@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/sebekio/public-devtools/main/devService.schema.json",
+  "title": "Sebek Development Service Schema",
+  "description": "Schema for devtools/.devcontainer/services/*/dev-service.json artifacts.",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "description",
+    "documentation"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "postgres-pgtap",
+          "description": "PostgreSQL 18 with pgTAP testing extension for database-driven testing"
+        }
+      ],
+      "description": "Static service names published with this schema version."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "description": "Lifecycle status shown in editor hints.",
+      "oneOf": [
+        {
+          "const": "active",
+          "description": "Supported and recommended for normal use."
+        },
+        {
+          "const": "experimental",
+          "description": "Usable but still evolving and may change quickly."
+        },
+        {
+          "const": "deprecated",
+          "description": "Kept for compatibility; avoid in new service definitions."
+        }
+      ]
+    },
+    "documentation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Link to service docs."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "dockerfile": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "compose_reference": {
+          "type": "string"
+        },
+        "dockerfile_reference": {
+          "type": "string"
+        },
+        "published_image_pattern": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "devcontainer_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "dcf-codex-cli",
+                "description": "OpenAI Codex CLI — Installs the OpenAI Codex CLI (@openai/codex) as a global npm package. Requires Node.js (dcf-nodejs-runtime). API key sourced from Vault at runtime: secret/devtools/users/<username>/openai_api_key."
+              },
+              {
+                "const": "dcf-devcontainer-development",
+                "description": "Devcontainer Development Tools — Installs @devcontainers/cli and skopeo for building/testing devcontainer features, with skopeo pulled from internal mirror/deb."
+              },
+              {
+                "const": "dcf-git-managed",
+                "description": "Git with Credential Manager and Config Profiles — Installs git, Git Credential Manager (GCM), and applies gitconfig profiles for different development contexts"
+              },
+              {
+                "const": "dcf-gitlab-tools",
+                "description": "GitLab CLI Tools — GitLab CLI (glab) for interacting with GitLab API and CI/CD pipelines"
+              },
+              {
+                "const": "dcf-kubernetes-tools",
+                "description": "Kubernetes Tools (kubectl 1.35.0, helm 4.1.1) — Kubernetes CLI tools: kubectl 1.35.0, helm 4.1.1, k9s (optional)"
+              },
+              {
+                "const": "dcf-linux-utils",
+                "description": "Linux Utilities — Essential Linux utilities for command-line operations: curl, jq, iproute2, openssh-client, rsync, sed, tree, gh"
+              },
+              {
+                "const": "dcf-nodejs-runtime",
+                "description": "Node.js Runtime with Yarn — Installs Node.js from internal mirror/deb artifacts and enables Corepack in offline-safe mode."
+              },
+              {
+                "const": "dcf-postgresql-client",
+                "description": "PostgreSQL Client Tools with dbmate — Installs PostgreSQL client (psql), development libraries (pg_config), and dbmate migration tool. Optimized for database development workflow."
+              },
+              {
+                "const": "dcf-python-project",
+                "description": "Python project (uv + venv) — Installs uv and wires up a per-project virtualenv for a pyproject.toml-based Python project. The venv is created and populated in postCreateCommand, keeping the image layer small."
+              },
+              {
+                "const": "dcf-python-runtime",
+                "description": "Python Runtime — Installs mirrored Python runtime packages from internal mirror/deb. Includes pip and venv support."
+              },
+              {
+                "const": "dcf-sebek-ca",
+                "description": "Sebek CA Certificate — Install Sebek internal CA certificate for HTTPS trust"
+              },
+              {
+                "const": "dcf-tailscale-cli",
+                "description": "Tailscale CLI — Install the Tailscale CLI to observe and manage the host's Tailscale network. Requires --network=host on the container so the CLI can reach the host tailscaled socket at /var/run/tailscale/tailscaled.sock."
+              },
+              {
+                "const": "dcf-terraform-cli",
+                "description": "Terraform CLI — Install a pinned Terraform CLI from internal mirror artifacts."
+              },
+              {
+                "const": "dcf-ts-code-generators",
+                "description": "TypeScript Code Generators — Installs code generation tools: openapi-typescript (generates TS types from OpenAPI/YAML schemas), pg-to-ts (PostgreSQL to TS), and Redocly CLI (OpenAPI linting/bundling). Uses npx for CLI invocation."
+              },
+              {
+                "const": "dcf-user-bashrc",
+                "description": "User Account with Bash Configuration — Creates a user account with company-specific bash aliases and prompts. Optionally adds sudo access."
+              },
+              {
+                "const": "dcf-vault-cli",
+                "description": "HashiCorp Vault CLI — Install HashiCorp Vault CLI for secrets management"
+              }
+            ],
+            "description": "Static devcontainer feature IDs published with this schema version."
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
